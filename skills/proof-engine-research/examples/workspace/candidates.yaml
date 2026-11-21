@@ -1,0 +1,10 @@
+project: proof-engine-research
+policy:
+  trust_contract: research-trust-v1
+status_vocabulary:
+  watch: Unreviewed source-bound question
+  route-admitted: Concrete route with explicit remaining obligations
+  paper-ready: Complete human proof and reviewed scope
+candidates: []
+# Current accepted records add preparation_actor_ids; an independent reviewer_id
+# must not repeat any actor in that list.

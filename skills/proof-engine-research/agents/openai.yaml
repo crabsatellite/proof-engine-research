@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proof Engine Research"
+  short_description: "Source-bound research and paper-project coordination"
+  default_prompt: "Use $proof-engine-research to develop this question or theory programme into an accurately scoped paper project."

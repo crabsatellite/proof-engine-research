@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proof-engine-research"
+version = "1.0.1"
+description = "Source-bound mathematical research and paper-project coordination"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = ["PyYAML>=6"]
+
+[project.scripts]
+proof-engine-research = "research_cli:main"
+
+[tool.setuptools]
+py-modules = ["research_config", "research_cli", "validate_radar", "validate_programme", "external_intake"]
+include-package-data = false

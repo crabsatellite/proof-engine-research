@@ -1,0 +1,10 @@
+project: proof-engine-research
+module: theory-programme
+schema_version: "1.0"
+policy:
+  protocol: programme-sketch-v3
+  admission_gate: substantive-proof-sketch
+  trust_contract: research-trust-v1
+programmes: []
+# Current accepted sketches add preparation_actor_ids; an independent reviewer_id
+# must not repeat any actor in that list.
