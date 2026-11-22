@@ -8,6 +8,11 @@ Use [the first-project guide](skills/proof-engine-research/references/first-proj
 
 Already working on a problem, draft, or proof? Use [the entry-point guide](skills/proof-engine-research/references/entry-points.md). The AI checks what you have, starts at the first unfinished step needed for your goal, and installs only the tools that step needs.
 
+You can start without mathematics or engineering experience. The AI adjusts
+to what you show in the conversation. If a verified result is still too hard
+to follow, it can help you learn a smaller result or prepare the full result
+for someone to work through with you. [How the AI adapts](skills/proof-engine-research/references/adaptive-participation.md)
+
 ## Start with what you have
 
 Give the AI a question or source link. A prior-work search reports what sources and statements it checked, the search date, and what is still uncertain. If you only have a topic, ask it to find researchable questions and explain why one is worth trying. If you have an existing project, give it access to that directory.

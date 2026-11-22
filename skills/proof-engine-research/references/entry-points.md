@@ -43,6 +43,11 @@ workflow, or a publication standard. When a prerequisite matters and their
 knowledge is unclear, ask one focused question or show a small example before
 relying on the prerequisite. Introduce unfamiliar terms at their first use.
 
+Follow [the adaptive-participation guide](adaptive-participation.md) if the
+user's replies show a gap, or when deciding which result they can meaningfully
+inspect. It covers a change of explanation, smaller learning targets,
+counterexamples, and a handoff to another human.
+
 State the main result, evidence boundary and next decision first. Expand the
 mathematics when it helps follow an inference or interpret a claim. Open tool
 commands and records when they help resolve a blocker or the user asks to

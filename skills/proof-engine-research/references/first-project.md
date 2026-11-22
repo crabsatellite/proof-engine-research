@@ -30,6 +30,12 @@ Offer a few candidates in plain language, or report honestly if you found fewer 
 
 Work the agreed problem. At meaningful changes, report the exact progress and next step. Keep partial proofs and counterexamples at their actual scope. If a route stalls, explain the first mathematical obstruction. Ask before switching to a substantially different problem or claiming a narrower one as the answer.
 
+Use [the adaptive-participation guide](adaptive-participation.md) throughout.
+Adjust the explanation when the person's reasoning shows a missing
+prerequisite. Choose a learning result they can actually inspect. When a
+verified result remains too hard, preserve it, keep mastery pending, and offer
+a smaller supported result or a packet for another human to help with.
+
 ## Let the user learn while the AI works
 
 Offer one optional, short activity tied to the selected question. For divisibility, use a few small numbers and ask what repeats. For an inequality, show one case where an assumption matters. When drafting or formalizing, introduce [Lean](https://lean-lang.org/) as software that checks a precise statement against a mathematical proof. A reader who wants hands-on practice can try the [Natural Number Game from Learn Lean](https://lean-lang.org/learn/). Give an example and time to think before showing an answer. Leave a simple way to return to the same question or skip the activity. The AI remains responsible for the actual research, manuscript and verification work.

@@ -28,6 +28,12 @@ introduce it where it is first needed or ask one focused question. Explain proof
 details that bear on the next step or decision, or when requested. Keep records
 and recovery mechanics in the technical view.
 
+Use [the adaptive-participation guide](references/adaptive-participation.md) for
+a reader with little known background or a result they cannot yet follow.
+Update the route from their actual reasoning. When needed, use a smaller
+supported result or a valid counterexample for learning, and keep the exact
+research result and its evidence available for review.
+
 Infrastructure is an optional dependency tracker. It can be replaced by another
 way of preserving exact claims, evidence and obligations. Use Paper Infrastructure
 for paper review, correspondence and verification. Report only components the
