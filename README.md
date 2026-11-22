@@ -6,6 +6,8 @@ Start with a mathematical question, a topic, or an unfinished investigation. [Pr
 
 Use [the first-project guide](skills/proof-engine-research/references/first-project.md) to start from your present math background. The AI explains the five components and asks before setting up the project. Then it helps you choose a question, develops and verifies the result, and guides you through a human review, learning the result, and passing it on.
 
+Already working on a problem, draft, or proof? Use [the entry-point guide](skills/proof-engine-research/references/entry-points.md). The AI checks what you have, starts at the first unfinished step needed for your goal, and installs only the tools that step needs.
+
 ## Start with what you have
 
 Give the AI a question or source link. A prior-work search reports what sources and statements it checked, the search date, and what is still uncertain. If you only have a topic, ask it to find researchable questions and explain why one is worth trying. If you have an existing project, give it access to that directory.
@@ -16,7 +18,7 @@ After first-project installation is authorized, the AI sets up the tools, checks
 
 For the first-project route, a real person checks each in-scope endpoint against the exact draft and Lean code before formal Understanding. Until then report the machine-checked result and the pending human review separately.
 
-Explain the question, strongest result and its limitations first. Expand mathematics when a prerequisite blocks the next step, a technical distinction changes a decision, or the user wants to inspect the reasoning. Show commands, schemas and the internal Skill workflow when the user wants to operate, reproduce or audit it.
+Explain the question, strongest result and its limitations first. Use what the user has shown they understand, and introduce any unfamiliar concept when the work first depends on it. Expand mathematics when it changes a decision, explains an inference, or the user asks. Show commands, schemas and the internal Skill workflow when the user wants to operate, reproduce or audit it.
 
 ## Move the work forward
 

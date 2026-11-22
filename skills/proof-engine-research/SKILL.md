@@ -5,6 +5,11 @@ description: Develop a source-bound mathematical question or theory programme in
 
 # Proof Engine Research
 
+Read [the entry-point guide](references/entry-points.md) to resume from an
+existing proof, draft, formalization or session. Inspect its evidence first.
+Select the smallest workflow needed for the requested next step and reuse
+current results, records and review evidence at their supported scope.
+
 For a newcomer asking to start their first project, open [the first-project
 guide](references/first-project.md). Follow its introduction, installation
 authorization, choice of question and real human endpoint review before formal
@@ -18,8 +23,10 @@ mathematical target, a material restriction, missing access, or external
 authorization warrants it.
 
 Give the user the exact result, evidence and open boundary in plain language.
-Explain a prerequisite or proof detail when it bears on the next step or decision,
-or when requested. Keep records and recovery mechanics in the technical view.
+Use their demonstrated familiarity. If an unfamiliar prerequisite matters,
+introduce it where it is first needed or ask one focused question. Explain proof
+details that bear on the next step or decision, or when requested. Keep records
+and recovery mechanics in the technical view.
 
 Infrastructure is an optional dependency tracker. It can be replaced by another
 way of preserving exact claims, evidence and obligations. Use Paper Infrastructure

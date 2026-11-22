@@ -2,6 +2,10 @@
 
 Use this route when someone new to Proof Engine asks you to guide a first mathematical investigation from a public question through a reusable result. Continue in the user's language. A request for only one component can start with that component's README.
 
+If the user brings existing work, use [the entry-point guide](entry-points.md).
+Continue where the evidence and their goal warrant, with only the installation
+and explanation they need.
+
 ## Introduce the work and ask before installing
 
 Read the five READMEs where you already have access and identify any local checkouts or approved distributions. Use the following division of work to explain the process briefly, then ask whether you may install the tools and skills in an isolated project environment. The default destination is the user's chosen project under `.proof-engine-tools` and `.agents/skills`. Describe the destination and any private repository access needed. Explicit authorization for that same setup is enough. Save package names, CLI commands and internal evidence formats for setup or troubleshooting.
