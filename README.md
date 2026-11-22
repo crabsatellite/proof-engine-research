@@ -2,13 +2,19 @@
 
 Start with a mathematical question, a topic, or an unfinished investigation. [Proof Engine Research](skills/proof-engine-research/SKILL.md) helps an assistant locate the actual problem, check whether it is already known, and develop the strongest result its evidence supports. Software 1.0.1 implements Research 2.0.
 
+## New to Proof Engine
+
+Use [the first-project guide](skills/proof-engine-research/references/first-project.md) to start from your present math background. The AI explains the five components and asks before setting up the project. Then it helps you choose a question, develops and verifies the result, and guides you through a human review, learning the result, and passing it on.
+
 ## Start with what you have
 
 Give the AI a question or source link. A prior-work search reports what sources and statements it checked, the search date, and what is still uncertain. If you only have a topic, ask it to find researchable questions and explain why one is worth trying. If you have an existing project, give it access to that directory.
 
-The AI installs the tools it needs, checks the original problem and prior work, develops and checks candidate arguments, keeps evidence, and drafts the result or records the open gap. You supply your goal and constraints, choose among genuinely different mathematical targets, and authorize changes in scope or external release. Routine verification, file setup, and records are the AI's work. The AI can start with the question and a bounded literature search before it creates any persistent records. When useful evidence needs saving, it can initialize neutral record templates in an authorized project directory.
+After first-project installation is authorized, the AI sets up the tools, checks the original problem and prior work, develops and checks candidate arguments, keeps evidence, and drafts the result or records the open gap. You supply your goal and constraints, choose among genuinely different mathematical targets, and authorize changes in scope or external release. Routine verification, file setup, and records are the AI's work. The AI can start with the question and a bounded literature search before it creates any persistent records. When useful evidence needs saving, it can initialize neutral record templates in an authorized project directory.
 
 **A finished research result includes two deliverables.** The AI writes a readable manuscript draft and creates or reuses a corresponding Lean Kernel-Only proof. It verifies the proof, the draft-to-Lean correspondence, and the current signed receipt. This is part of finishing a full Research task. A request limited to topic scouting, prior work, or another interim step ends at that step. If a full task cannot yet produce both deliverables, the AI reports what is supported and the exact gap.
+
+For the first-project route, a real person checks each in-scope endpoint against the exact draft and Lean code before formal Understanding. Until then report the machine-checked result and the pending human review separately.
 
 Explain the question, strongest result and its limitations first. Expand mathematics when a prerequisite blocks the next step, a technical distinction changes a decision, or the user wants to inspect the reasoning. Show commands, schemas and the internal Skill workflow when the user wants to operate, reproduce or audit it.
 

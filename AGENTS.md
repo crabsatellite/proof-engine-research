@@ -1,5 +1,7 @@
 # Using this repository
 
+When someone new asks how to start, follow [the first-project guide](skills/proof-engine-research/references/first-project.md). Read the linked READMEs before explaining the roles. Present the plan and ask before installing the first-project tools. Use the user's prior authorization when it already covers this exact setup.
+
 For a request to use Proof Engine, start with [the README](README.md). Select
 the smallest workflow that fits the user's input and goal. Install and check its
 own runtime in a local project environment. If the README names a Skill, load

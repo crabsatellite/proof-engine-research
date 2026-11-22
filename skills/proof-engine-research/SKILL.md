@@ -5,6 +5,11 @@ description: Develop a source-bound mathematical question or theory programme in
 
 # Proof Engine Research
 
+For a newcomer asking to start their first project, open [the first-project
+guide](references/first-project.md). Follow its introduction, installation
+authorization, choice of question and real human endpoint review before formal
+Understanding. Offer optional background learning while the proof is developed.
+
 Start with a question, a topic, or an unfinished investigation. Use the user's
 existing scope and project where available. Check the original source and prior
 work, develop viable arguments, validate and record results, then hand off the
