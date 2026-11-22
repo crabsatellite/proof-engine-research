@@ -8,13 +8,15 @@ Give the AI a question or source link. A prior-work search reports what sources 
 
 The AI installs the tools it needs, checks the original problem and prior work, develops and checks candidate arguments, keeps evidence, and drafts the result or records the open gap. You supply your goal and constraints, choose among genuinely different mathematical targets, and authorize changes in scope or external release. Routine verification, file setup, and records are the AI's work. The AI can start with the question and a bounded literature search before it creates any persistent records. When useful evidence needs saving, it can initialize neutral record templates in an authorized project directory.
 
+**A finished research result includes two deliverables.** The AI writes a readable manuscript draft and creates or reuses a corresponding Lean Kernel-Only proof. It verifies the proof, the draft-to-Lean correspondence, and the current signed receipt. This is part of finishing a full Research task. A request limited to topic scouting, prior work, or another interim step ends at that step. If a full task cannot yet produce both deliverables, the AI reports what is supported and the exact gap.
+
 Explain the question, strongest result and its limitations first. Expand mathematics when a prerequisite blocks the next step, a technical distinction changes a decision, or the user wants to inspect the reasoning. Show commands, schemas and the internal Skill workflow when the user wants to operate, reproduce or audit it.
 
 ## Move the work forward
 
 1. **Question.** Fix the exact problem, review prior work, and identify a concrete route or test.
 2. **Evidence.** Develop the argument, preserve useful partial results, and track which assumptions and obligations are still open. Use [Infrastructure](https://github.com/crabsatellite/proof-engine-infrastructure) when its dependency graph helps. Other approaches can provide the same traceable evidence.
-3. **Draft and proof.** Write a readable paper at the proved scope. You can ask for an ordinary walkthrough at any stage. Before formal [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding), verify the draft's exact mathematical claims against a corresponding current Lean Kernel-Only proof. [Paper Infrastructure](https://github.com/crabsatellite/paper-infrastructure-public) provides the manuscript review and verified-receipt tooling.
+3. **Draft and proof.** The AI writes the paper at the proved scope and verifies the exact claims against Lean before closing Research or handing off to formal [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding). [Paper Infrastructure](https://github.com/crabsatellite/paper-infrastructure-public) provides manuscript review and verification-receipt tooling. You can ask for an ordinary walkthrough at any stage.
 4. **Reuse.** Hand off the exact statement, assumptions, source versions, draft and verified proof together. [Showcase](https://github.com/crabsatellite/proof-engine-showcase) can make a bounded result accessible to readers.
 
 ## Setup for the assistant

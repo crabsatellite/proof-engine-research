@@ -51,6 +51,13 @@ with the independent-review report record. Equal report bytes or aliased
 underlying files are not distinct. Source,
 admission, preparation-actor, node or paper-package drift invalidates that review.
 
+For a full research result, the agent delivers both a linearly readable draft
+and a current Lean Kernel-Only proof of the draft's exact claims. The agent
+writes the draft and creates or reuses formal sources, records the correspondence,
+and completes the kernel verification. Treat a missing or stale proof, receipt,
+or manuscript as unfinished work at this scope. A request for a specified
+interim step can finish once that step has been delivered at its actual scope.
+
 Use the installed paper workflow or equivalent underlying checks for complete
 linear reading, evidence and exact formal correspondence. Keep the literal
 original proof route, and reuse exact valid deterministic/kernel receipts.

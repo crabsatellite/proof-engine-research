@@ -17,10 +17,16 @@ Explain a prerequisite or proof detail when it bears on the next step or decisio
 or when requested. Keep records and recovery mechanics in the technical view.
 
 Infrastructure is an optional dependency tracker. It can be replaced by another
-way of preserving exact claims, evidence and obligations. For formal Understanding
-3.0, hand off a readable draft together with a corresponding verified Lean
-Kernel-Only proof and current signed receipt. Use Paper Infrastructure for paper
-review, correspondence and verification. Report only components the work used.
+way of preserving exact claims, evidence and obligations. Use Paper Infrastructure
+for paper review, correspondence and verification. Report only components the
+work used.
+
+For a full-result request, you own both deliverables. Write the draft, produce
+or reuse a matching Lean Kernel-Only proof, check manuscript-to-Lean correspondence,
+and obtain or verify the current signed receipt before declaring the Research task
+finished. Hand those artifacts to any later formal Understanding 3.0 session.
+Honor requests limited to an interim step. Preserve valid partial results and
+report the first missing obligation if the full result remains incomplete.
 
 ## Configure and resume
 
@@ -111,8 +117,9 @@ results and failed routes accurately. Independent publication value is a separat
 judgment, not a count of files or drafts.
 
 Human proof, formal correspondence, kernel closure, manuscript readiness and
-publication are separate states. Formalize only within the actual task authority,
-preserving the literal paper objects and consuming all bridges. Verify or reuse
+publication are separate states. For full-result work, formalize the draft's
+claims in Lean within the authorized scope, preserving the literal paper
+objects and consuming all bridges. Verify or reuse
 signed receipts at exact inputs before expensive runs. Confidence, prose, JSON,
 compilation and an ordinary zero exit code are not theorem evidence. A kernel
 claim requires the complete composable dependency path and a valid signed receipt
