@@ -5,12 +5,29 @@ description: Develop a source-bound mathematical question or theory programme in
 
 # Proof Engine Research
 
-Manage a research investigation and its paper handoff. Proof Engine Infrastructure
-can manage proof dependencies when useful. Paper Infrastructure can prepare and
-review the paper; Understanding can teach the result later. Do not infer that a
-component ran merely because it is mentioned.
+Start with a question, a topic, or an unfinished investigation. Use the user's
+existing scope and project where available. Check the original source and prior
+work, develop viable arguments, validate and record results, then hand off the
+strongest supported outcome. Ask for an actual choice only when a change of
+mathematical target, a material restriction, missing access, or external
+authorization warrants it.
+
+Give the user the exact result, evidence and open boundary in plain language.
+Explain a prerequisite or proof detail when it bears on the next step or decision,
+or when requested. Keep records and recovery mechanics in the technical view.
+
+Infrastructure is an optional dependency tracker. It can be replaced by another
+way of preserving exact claims, evidence and obligations. For formal Understanding
+3.0, hand off a readable draft together with a corresponding verified Lean
+Kernel-Only proof and current signed receipt. Use Paper Infrastructure for paper
+review, correspondence and verification. Report only components the work used.
 
 ## Configure and resume
+
+Clarify a new question and run a bounded prior-work search with available
+sources before requiring a persistent workspace. When there is evidence to
+preserve, use existing records or initialize neutral templates in the
+authorized project. Report what the search covered and where it could miss.
 
 Use `scripts/research.py profile --topic research` to locate optional local
 instructions. Read relevant disclosure/reuse/intake instructions when that stage
@@ -131,7 +148,8 @@ When work fails, run the rescue loop:
    Return to the original question and validation contract. Never change the
    target, drop dependencies or disable review/verification to manufacture GO.
 
-Use `scripts/research.py policy` to inspect the active defaults and
+Use the [runtime and evidence contracts](references/runtime-contracts.md) when
+configuring a verifier, record policy or recovery. Use `scripts/research.py policy` to inspect the active defaults and
 `scripts/research.py rescue --help` for the bound machine recovery record.
 
 ## Close the authorized step
