@@ -196,7 +196,7 @@ class IntakeTests(unittest.TestCase):
     def test_local_decisions_survive_changed_upstream(self):
         out, _ = merge({}, [self.row], self.src, [], [])
         key = next(iter(out['items']))
-        local = {'triage':'dismissed', 'record_links':['FH-20260906-050'], 'notes':'human local decision', 'custom':12}
+        local = {'triage':'dismissed', 'record_links':['EXAMPLE-20000101-001'], 'notes':'human local decision', 'custom':12}
         out['items'][key]['local'] = local
         changed, _ = merge(out, [self.row | {'body_tex':r'\label{c} x>1'}], self.src, [], [])
         self.assertEqual(changed['items'][key]['local'], local)

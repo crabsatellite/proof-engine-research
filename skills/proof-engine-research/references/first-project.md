@@ -8,7 +8,7 @@ and explanation they need.
 
 ## Introduce the work and ask before installing
 
-Read the five READMEs where you already have access and identify any local checkouts or approved distributions. Use the following division of work to explain the process briefly, then ask whether you may install the tools and skills in an isolated project environment. The default destination is the user's chosen project under `.proof-engine-tools` and `.agents/skills`. Describe the destination and any private repository access needed. Explicit authorization for that same setup is enough. Save package names, CLI commands and internal evidence formats for setup or troubleshooting.
+Read the five linked READMEs and check which sources are already available locally. Use the following division of work to explain the process briefly, then ask whether you may install the tools and skills in an isolated project environment. The default destination is the user's chosen project under `.proof-engine-tools` and `.agents/skills`. Describe the destination and the tools to install. All five tools are public. Keep private project data, signing keys and individual reader records out of public exports. Explicit authorization for that same setup is enough. Save package names, CLI commands and internal evidence formats for setup or troubleshooting.
 
 | Component | Role in this route |
 | --- | --- |

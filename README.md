@@ -1,6 +1,37 @@
 # Proof Engine Research
 
-Start with a mathematical question, a topic, or an unfinished investigation. [Proof Engine Research](skills/proof-engine-research/SKILL.md) helps an assistant locate the actual problem, check whether it is already known, and develop the strongest result its evidence supports. Software 1.0.1 implements Research 2.0.
+**You are here · Research 2.0**
+
+Choose a question, check prior work and develop an argument.
+
+**Research 2.0** · [Infrastructure 1.0](https://github.com/crabsatellite/proof-engine-infrastructure) · [Paper Infrastructure](https://github.com/crabsatellite/paper-infrastructure-public) · [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding) · [Showcase 4.0](https://github.com/crabsatellite/proof-engine-showcase)
+
+[Start here](#new-to-proof-engine) · [First project](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/first-project.md) · [Resume existing work](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/entry-points.md)
+
+## How the tools fit together
+
+Use the proof graph when dependencies become difficult to follow. For a full result, hand the draft and matching Lean proof to Paper Infrastructure for review.
+
+```mermaid
+flowchart TD
+    R["Research 2.0<br/>Investigate a question"]
+    R -. "Optional" .-> I["Infrastructure 1.0<br/>Track dependencies"]
+    R --> P["Paper Infrastructure<br/>Match paper and proof"]
+    I --> P
+    P -->|"Human review"| U["Understanding 3.0<br/>Explain and apply it"]
+    U -->|"Proof gap"| R
+    U -->|"Try again"| U
+    U --> S["Showcase 4.0<br/>Teach a new reader"]
+    S --> A(["A reader tries the idea"])
+    A -->|"Needs clarification"| S
+    A -->|"New question"| R
+    classDef here fill:#115e59,stroke:#2dd4bf,stroke-width:3px,color:#ffffff
+    class R here
+```
+
+The numbers mark generations of Proof Engine. For a first project, begin with Research. If you already have a proof, draft or teaching example, start where it fits.
+
+Software version 1.0.1 · [Research Skill](skills/proof-engine-research/SKILL.md)
 
 ## New to Proof Engine
 
@@ -34,7 +65,7 @@ Explain the question, strongest result and its limitations first. Use what the u
 
 ## Setup for the assistant
 
-Start from an accessible checkout or a supplied distribution. Each linked private repository requires its own granted access. For a fresh setup, create an environment with `python -m venv .venv` and use its Python and CLI executables.
+Clone [this repository](https://github.com/crabsatellite/proof-engine-research) or download its source. From the repository root, create a project environment with `python -m venv .venv` and use its Python and CLI executables.
 
 Use Python 3.11 or newer. In an isolated Python environment, run from this checkout:
 
@@ -49,3 +80,5 @@ The last command ignores personal configuration for this synthetic check. Use a 
 Load the entire [`skills/proof-engine-research` folder](skills/proof-engine-research), including scripts and references. In Codex, copy that folder to `.agents/skills/` in the target project or to `~/.agents/skills/` for user-wide use, then invoke `$proof-engine-research`. If it already exists, compare the versions before updating it. Other assistants can read [SKILL.md](skills/proof-engine-research/SKILL.md) and its named references directly. Use the installed environment's Python for its scripts. [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 For the runtime, evidence states and verification details, use the [technical reference](skills/proof-engine-research/references/runtime-contracts.md). [Optional local configuration](PERSONAL_CONFIGURATION.md)
+
+For a ledger that claims a kernel-verified result, [configure the local receipt verifier](PERSONAL_CONFIGURATION.md) before validation. The example workspace has no accepted claims. Its checks exercise the record format.
