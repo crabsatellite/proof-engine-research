@@ -1,4 +1,4 @@
-"""Install the five source components into an authorized project environment."""
+"""Install the four source components into an authorized project environment."""
 
 import argparse
 import os
@@ -14,19 +14,12 @@ import venv
 PACKAGES = {
     "research": "proof-engine-research",
     "infrastructure": "proof-engine-infrastructure",
-    "paper": "paper-infrastructure",
     "understanding": "proof-engine-understanding",
     "showcase": "proof-engine-showcase",
 }
 
 SKILLS = {
     "research": ("skills/proof-engine-research",),
-    "paper": (
-        "skills/paper-round-workflow",
-        "skills/paper-revision-response-workflow",
-        "skills/paper-final-submission-workflow",
-        "skills/ssrn-zenodo-deposit-workflow",
-    ),
     "understanding": ("skills/proof-engine-understanding",),
     "showcase": ("src/proof_engine_showcase/proof-engine-showcase",),
 }
@@ -86,21 +79,21 @@ def install(workspace: Path, checkouts: dict[str, Path]) -> None:
     _run(python, "-m", "pip", "check")
     probe_env = {
         key: value for key, value in os.environ.items()
-        if key != "PYTHONPATH" and not key.startswith(("PROOF_ENGINE_", "PAPER_INFRASTRUCTURE_"))
+        if key != "PYTHONPATH" and not key.startswith("PROOF_ENGINE_")
     }
     probe_env.update(dict.fromkeys((
         "PROOF_ENGINE_CONFIG", "PROOF_ENGINE_RESEARCH_CONFIG",
-        "PROOF_ENGINE_UNDERSTANDING_CONFIG", "PAPER_INFRASTRUCTURE_CONFIG",
+        "PROOF_ENGINE_UNDERSTANDING_CONFIG",
     ), ""))
     _run(python, "-m", "research_cli", "version", env=probe_env)
     _run(python, "-m", "proof_engine", "version", env=probe_env)
-    _run(python, "-m", "paper_infrastructure.cli", "--help", stdout=subprocess.DEVNULL, env=probe_env)
     help_text = _run(
         python, "-m", "proof_engine_understanding", "init", "--help", stdout=subprocess.PIPE, env=probe_env
     ).stdout
     if "--require-human-endpoint-review" not in help_text:
         raise ValueError("Use an Understanding checkout that supports first-project human review")
     _run(python, "-m", "proof_engine_showcase.cli", "--version", env=probe_env)
+    _run(python, "-I", "-c", "from proof_engine_understanding.evidence import verify_verification_receipt", env=probe_env)
 
     skills_root.mkdir(parents=True, exist_ok=True)
     for source, target in skills:

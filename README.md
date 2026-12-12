@@ -2,40 +2,49 @@
 
 **You are here · Research 2.0**
 
-Choose a question, check prior work and develop an argument.
+Propose a new question, find an open problem or work on one you bring.
 
-**Research 2.0** · [Infrastructure 1.0](https://github.com/crabsatellite/proof-engine-infrastructure) · [Paper Infrastructure](https://github.com/crabsatellite/paper-infrastructure-public) · [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding) · [Showcase 4.0](https://github.com/crabsatellite/proof-engine-showcase)
+**Research 2.0** · [Infrastructure 1.0](https://github.com/crabsatellite/proof-engine-infrastructure) · [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding) · [Showcase 4.0](https://github.com/crabsatellite/proof-engine-showcase)
 
 [Start here](#new-to-proof-engine) · [First project](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/first-project.md) · [Resume existing work](https://github.com/crabsatellite/proof-engine-research/blob/main/skills/proof-engine-research/references/entry-points.md)
 
 ## How the tools fit together
 
-Use the proof graph when dependencies become difficult to follow. For a full result, hand the draft and matching Lean proof to Paper Infrastructure for review.
+Bring your own question, ask Research to propose one from a topic, or ask it to find an open problem in public sources. Check the original wording and recent work before treating a problem as open. With a question in hand, you can work on a solution or take a specific claim straight to Infrastructure.
 
 ```mermaid
 flowchart TD
-    R["Research 2.0<br/>Investigate a question"]
-    R -. "Optional" .-> I["Infrastructure 1.0<br/>Track dependencies"]
-    R --> P["Paper Infrastructure<br/>Match paper and proof"]
-    I --> P
-    P -->|"Human review"| U["Understanding 3.0<br/>Explain and apply it"]
-    U -->|"Proof gap"| R
+    T(["I have a topic"]) --> R["Research 2.0<br/>Propose a new question"]
+    Q(["I have a question"]) --> W["Work on the question"]
+    O(["I want an open problem"]) --> R2["Research 2.0<br/>Search public problems"]
+    R --> W
+    R2 --> W
+    W --> D["Research 2.0<br/>Develop a solution"]
+    W --> I["Infrastructure 1.0<br/>Check a claim or proof"]
+    D -. "Optional" .-> I
+    D --> E["Result and evidence"]
+    I --> E
+    B(["I already have a result"]) --> E
+    E -->|"Verified draft and proof"| U["Understanding 3.0<br/>Explain and apply it"]
+    E -->|"Result with a source"| S["Showcase 4.0<br/>Teach a new reader"]
+    U -->|"Proof gap"| D
     U -->|"Try again"| U
-    U --> S["Showcase 4.0<br/>Teach a new reader"]
+    U --> S
     S --> A(["A reader tries the idea"])
-    A -->|"Needs clarification"| S
-    A -->|"New question"| R
+    A -->|"Revise"| S
+    A -->|"New question"| W
+    A -->|"New topic"| R
     classDef here fill:#115e59,stroke:#2dd4bf,stroke-width:3px,color:#ffffff
-    class R here
+    class R,R2,D here
 ```
 
-The numbers mark generations of Proof Engine. For a first project, begin with Research. If you already have a proof, draft or teaching example, start where it fits.
+Each Research box represents a different use of the same tool. The highlighted boxes show where this repository fits.
 
-Software version 1.0.1 · [Research Skill](skills/proof-engine-research/SKILL.md)
+Software version 1.1.0 · [Research Skill](skills/proof-engine-research/SKILL.md)
 
 ## New to Proof Engine
 
-Use [the first-project guide](skills/proof-engine-research/references/first-project.md) to start from your present math background. The AI explains the five components and asks before setting up the project. Then it helps you choose a question, develops and verifies the result, and guides you through a human review, learning the result, and passing it on.
+Use [the first-project guide](skills/proof-engine-research/references/first-project.md) to start from your present math background. The AI explains the four components and asks before setting up the project. Then it helps you choose a question, develops and verifies the result, and guides you through a human review, learning the result, and passing it on.
 
 Already working on a problem, draft, or proof? Use [the entry-point guide](skills/proof-engine-research/references/entry-points.md). The AI checks what you have, starts at the first unfinished step needed for your goal, and installs only the tools that step needs.
 
@@ -60,7 +69,7 @@ Explain the question, strongest result and its limitations first. Use what the u
 
 1. **Question.** Fix the exact problem, review prior work, and identify a concrete route or test.
 2. **Evidence.** Develop the argument, preserve useful partial results, and track which assumptions and obligations are still open. Use [Infrastructure](https://github.com/crabsatellite/proof-engine-infrastructure) when its dependency graph helps. Other approaches can provide the same traceable evidence.
-3. **Draft and proof.** The AI writes the paper at the proved scope and verifies the exact claims against Lean before closing Research or handing off to formal [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding). [Paper Infrastructure](https://github.com/crabsatellite/paper-infrastructure-public) provides manuscript review and verification-receipt tooling. You can ask for an ordinary walkthrough at any stage.
+3. **Draft and proof.** The AI writes the paper at the proved scope and verifies the exact claims against Lean before closing Research or handing off to formal [Understanding 3.0](https://github.com/crabsatellite/proof-engine-understanding). Compare the draft with the exact Lean declarations and verify the signed receipt using the project’s trusted verifier. You can ask for an ordinary walkthrough at any stage.
 4. **Reuse.** Hand off the exact statement, assumptions, source versions, draft and verified proof together. [Showcase](https://github.com/crabsatellite/proof-engine-showcase) can make a bounded result accessible to readers.
 
 ## Setup for the assistant

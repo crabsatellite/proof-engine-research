@@ -77,8 +77,7 @@ Confidence, a JSON record, a successful script exit and a structural validator d
 not prove a theorem. Human proof, review assurance and kernel correctness are
 reported separately. A current kernel claim requires a complete composable
 dependency path and an exact signed receipt verified by a configured trusted
-Paper Infrastructure hook; this metadata CLI never turns a receipt reference
-or boolean hook result into a proof by itself. The hook must return a structured
+verification hook. A receipt path or boolean result alone cannot establish a proof. The hook must return a structured
 verification-only result for each candidate, exactly bound to the trust contract,
 ledger path and hash, policy hash, accepted-contract hash, target, theorem-map and
 receipt pins. Before invoking the hook, the validator checks the theorem map's

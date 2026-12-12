@@ -7,9 +7,11 @@ Install or load the tools that entry point needs.
 
 | What the user brings and wants | Where to start |
 | --- | --- |
-| A topic or precise question, with no result yet | Research scopes the question, checks prior work and develops an approach. |
+| A specific question | Work on it directly in Research or take a precise claim to [Infrastructure](https://github.com/crabsatellite/proof-engine-infrastructure) to track its proof. |
+| A topic and a desire to pose a new question | Research proposes a precise question and checks for equivalent formulations, prior results and a feasible first step. |
+| A request to find an open problem | Research searches public problem lists, follows sources and checks for later solutions. Report the search date and remaining uncertainty. |
 | A partial proof, counterexample, previous notes, or an interrupted Research project | Research locates the last supported conclusion and continues from the first unresolved obligation. Use [Infrastructure](https://github.com/crabsatellite/proof-engine-infrastructure) if an existing proof graph or a difficult dependency chain needs attention. |
-| A paper or draft that needs audit, revision, or a matching Lean proof | [Paper Infrastructure](https://github.com/crabsatellite/paper-infrastructure-public) checks the manuscript and available evidence. Use Research for any missing mathematical work and formalize the draft's exact claims when the agreed outcome requires it. |
+| A paper or draft that needs audit, revision, or a matching Lean proof | Review the draft against its sources and proof. Use Research to resolve mathematical gaps and formalize the exact claims when required. |
 | Lean source and verification evidence, with a draft still missing | Prepare the readable draft from the precise theorem, proof and original problem. Match definitions, assumptions, and scope before handing the result to Understanding. |
 | A paper and current, matching Lean Kernel-Only evidence, to learn or teach back | Enter [Understanding](https://github.com/crabsatellite/proof-engine-understanding) when its entry checks pass. For an existing session, resume at its first real knowledge or evidence gap. |
 | A bounded result and source, to make an audience-facing explanation | Enter [Showcase](https://github.com/crabsatellite/proof-engine-showcase) directly. When continuing a first-project handoff, use its current Understanding completion record with the exhibit. |

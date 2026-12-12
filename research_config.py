@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import re
 
-__version__ = "1.0.1"
+__version__ = "1.1.0"
 ENVIRONMENT_VARIABLE = "PROOF_ENGINE_RESEARCH_CONFIG"
 TRUST_CONTRACT = "research-trust-v1"
 _PROTOCOL_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")

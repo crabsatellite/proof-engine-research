@@ -15,7 +15,9 @@ guide](references/first-project.md). Follow its introduction, installation
 authorization, choice of question and real human endpoint review before formal
 Understanding. Offer optional background learning while the proof is developed.
 
-Start with a question, a topic, or an unfinished investigation. Use the user's
+Accept a question, propose a new one from a topic, search public problem lists,
+or resume an unfinished investigation. Distinguish a proposed question from a
+verified open problem. Preserve the exact question a user supplies. Use the user's
 existing scope and project where available. Check the original source and prior
 work, develop viable arguments, validate and record results, then hand off the
 strongest supported outcome. Ask for an actual choice only when a change of
@@ -35,9 +37,9 @@ supported result or a valid counterexample for learning, and keep the exact
 research result and its evidence available for review.
 
 Infrastructure is an optional dependency tracker. It can be replaced by another
-way of preserving exact claims, evidence and obligations. Use Paper Infrastructure
-for paper review, correspondence and verification. Report only components the
-work used.
+way of preserving exact claims, evidence and obligations. Review the paper, compare its claims with the exact Lean declarations, and
+verify the signed receipt using the project’s trusted verifier. Report only the
+tools used.
 
 For a full-result request, you own both deliverables. Write the draft, produce
 or reuse a matching Lean Kernel-Only proof, check manuscript-to-Lean correspondence,

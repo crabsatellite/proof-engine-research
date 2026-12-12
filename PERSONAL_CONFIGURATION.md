@@ -118,8 +118,7 @@ cannot define executable hooks. It is invoked only by the corresponding requeste
 validation. A required unconfigured hook fails closed.
 
 For a current ledger that asserts a kernel claim, configure `hooks.kernel_receipt`
-to a trusted local verifier that performs Paper Infrastructure signed-receipt
-verification for the exact policy, inputs, command, dependency path and output.
+to a trusted local verifier that checks signed receipts for the exact policy, inputs, command, dependency path and output.
 The validator invokes that hook once per accepted closed-saturated claim with the
 trust contract, ledger path/hash, policy hash, candidate id, accepted-contract
 hash, exact receipt/theorem-map pins, target-contract hash and dependency-closure
