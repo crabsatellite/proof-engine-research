@@ -65,7 +65,10 @@ OPEN. Rescue never changes the target or disables validation to obtain GO.
 
 Private records remain in their canonical workspace and are loaded by path.
 Personal instructions cannot grant publication permission or turn a partial proof
-into a completed one. See [configuration](../../../PERSONAL_CONFIGURATION.md).
+into a completed one. See [Private configuration](#private-configuration).
+Use `scripts/research.py profile --topic research` from the installed skill
+to locate the configured instructions. The Research source checkout contains
+`PERSONAL_CONFIGURATION.md` at its root.
 
 The public validator supplies provider-neutral `public-artifact-v1` and
 `external-record-sync-v1` contracts. A private profile can replace those maps for
