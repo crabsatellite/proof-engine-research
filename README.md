@@ -91,3 +91,11 @@ Load the entire [`skills/proof-engine-research` folder](skills/proof-engine-rese
 For the runtime, evidence states and verification details, use the [technical reference](skills/proof-engine-research/references/runtime-contracts.md). [Optional local configuration](PERSONAL_CONFIGURATION.md)
 
 For a ledger that claims a kernel-verified result, [configure the local receipt verifier](PERSONAL_CONFIGURATION.md) before validation. The example workspace has no accepted claims. Its checks exercise the record format.
+
+## Research and citation
+
+For the research method and its mathematical cases, see [Proof Engine 2.0](https://doi.org/10.5281/zenodo.22346065). The paper describes the investigations at the time they took place. Cite the software separately when reporting a new run.
+
+[The Proof Engine Programme](https://doi.org/10.2139/ssrn.7433118) describes the research goals. [Explore all four tools](https://crabresearch.com/research/proof-engine) to choose a starting point.
+
+For this software, cite [Proof Engine Research v1.1.0](https://github.com/crabsatellite/proof-engine-research/releases/tag/v1.1.0). The number 2.0 identifies this activity within Proof Engine. The tag identifies the source code.

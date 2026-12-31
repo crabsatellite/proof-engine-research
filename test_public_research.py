@@ -1033,6 +1033,11 @@ class ResearchPublicTest(unittest.TestCase):
         else:
             self.assertEqual(selected_pyproject, root / "public-pyproject.toml")
             self.assertEqual(selected_readme, root / "PUBLIC_README.md")
+        if published:
+            for relative, expected in manifest["files"].items():
+                with self.subTest(manifest_entry=relative):
+                    payload = (root / relative).read_bytes()
+                    self.assertEqual(hashlib.sha256(payload).hexdigest(), expected)
         selected_config = tomllib.loads(
             selected_pyproject.read_text(encoding="utf-8")
         )
