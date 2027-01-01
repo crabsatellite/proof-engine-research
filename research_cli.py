@@ -61,6 +61,9 @@ def main(argv=None) -> int:
     rescue.add_argument(
         "--source-dependency-drift", action="append", default=[]
     )
+    review = sub.add_parser("validate-review", help="Check declared rounds on exact file bytes")
+    review.add_argument("manuscript", type=Path)
+    review.add_argument("report", type=Path)
     sub.add_parser("validate-radar")
     sub.add_parser("validate-programme")
     sub.add_parser("self-test")
@@ -70,6 +73,16 @@ def main(argv=None) -> int:
     intake.add_argument("--limit", type=int, default=15)
     args = parser.parse_args(argv)
     try:
+        if args.command == "validate-review":
+            import hashlib
+            from validate_radar import check_manuscript_review
+            with args.manuscript.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            errors = check_manuscript_review(json.loads(args.report.read_bytes()), digest)
+            print(json.dumps({"passed": not errors, "errors": errors, "subject_sha256": digest,
+                              "scope": "declared-review-structure", "mathematical_truth_assessed": False,
+                              "reviewer_identity_authenticated": False}))
+            return int(bool(errors))
         if args.command == "version":
             print(config.__version__)
             return 0

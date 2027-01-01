@@ -51,6 +51,8 @@ with the independent-review report record. Equal report bytes or aliased
 underlying files are not distinct. Source,
 admission, preparation-actor, node or paper-package drift invalidates that review.
 
+For manuscript review, use [the worked procedure](manuscript-review.md). A reviewed written preprint is a separate milestone that can precede formalization.
+
 For a full research result, the agent delivers both a linearly readable draft
 and a current Lean Kernel-Only proof of the draft's exact claims. The agent
 writes the draft and creates or reuses formal sources, records the correspondence,

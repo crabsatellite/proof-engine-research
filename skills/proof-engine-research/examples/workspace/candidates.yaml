@@ -1,6 +1,7 @@
 project: proof-engine-research
 policy:
   trust_contract: research-trust-v1
+  manuscript_review_contract: manuscript-review-v1
 status_vocabulary:
   watch: Unreviewed source-bound question
   route-admitted: Concrete route with explicit remaining obligations

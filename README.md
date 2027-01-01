@@ -23,9 +23,13 @@ flowchart TD
     W --> I["Infrastructure 1.0<br/>Check a claim or proof"]
     D -. "Optional" .-> I
     D --> E["Result and evidence"]
+    E --> P["Review the manuscript and challenge its claims"]
+    P -->|"Repair a gap"| D
+    P -->|"Complete written argument"| V["Reviewed preprint"]
+    P -->|"Verify exact statements"| K["Matching Lean proof and receipt"]
     I --> E
     B(["I already have a result"]) --> E
-    E -->|"Verified draft and proof"| U["Understanding 3.0<br/>Explain and apply it"]
+    K -->|"Verified draft and proof"| U["Understanding 3.0<br/>Explain and apply it"]
     E -->|"Result with a source"| S["Showcase 4.0<br/>Teach a new reader"]
     U -->|"Proof gap"| D
     U -->|"Try again"| U
@@ -40,7 +44,7 @@ flowchart TD
 
 Each Research box represents a different use of the same tool. The highlighted boxes show where this repository fits.
 
-Software version 1.1.0 · [Research Skill](skills/proof-engine-research/SKILL.md)
+Software version 1.2.0 · [Research Skill](skills/proof-engine-research/SKILL.md)
 
 ## New to Proof Engine
 
@@ -64,6 +68,22 @@ After first-project installation is authorized, the AI sets up the tools, checks
 For the first-project route, a real person checks each in-scope endpoint against the exact draft and Lean code before formal Understanding. Until then report the machine-checked result and the pending human review separately.
 
 Explain the question, strongest result and its limitations first. Use what the user has shown they understand, and introduce any unfamiliar concept when the work first depends on it. Expand mathematics when it changes a decision, explains an inference, or the user asks. Show commands, schemas and the internal Skill workflow when the user wants to operate, reproduce or audit it.
+
+## What can I do with a proof?
+
+| Goal | Evidence to bring or produce |
+| --- | --- |
+| Preserve a result | Exact statement, argument, boundaries and missing steps. A partial result can have a complete proof. |
+| Review a preprint | Read the full draft, compare prior work, test the mathematics, and challenge the same version from different perspectives. Publication needs authorization. |
+| Check a formal result | Compare the original question, paper and Lean endpoint. Expose any remaining assumptions. For full Research completion verify kernel closure and the signed receipt. |
+
+[Try a real mathematical example](skills/proof-engine-research/references/manuscript-review.md) from [What a Proof Lets a Paper Say](https://doi.org/10.5281/zenodo.25868672). Two lists have identical measured sums but require different decisions. The worked example separates the mathematical challenge from a check that a reviewed file stayed unchanged.
+
+```sh
+python skills/proof-engine-research/examples/replay_claims.py
+```
+
+For a different starting point, [follow a tiling proof through five recorded checks](https://github.com/crabsatellite/proof-engine-infrastructure/blob/v2.6.2/docs/benzel.md) in Infrastructure.
 
 ## Move the work forward
 
@@ -94,8 +114,8 @@ For a ledger that claims a kernel-verified result, [configure the local receipt 
 
 ## Research and citation
 
-For the research method and its mathematical cases, see [Proof Engine 2.0](https://doi.org/10.5281/zenodo.22346065). The paper describes the investigations at the time they took place. Cite the software separately when reporting a new run.
+For the research method and its mathematical cases, see [Proof Engine 2.0](https://doi.org/10.5281/zenodo.25831982). The paper describes the investigations at the time they took place. Cite the software separately when reporting a new run.
 
 [The Proof Engine Programme](https://doi.org/10.2139/ssrn.7433118) describes the research goals. [Explore all four tools](https://crabresearch.com/research/proof-engine) to choose a starting point.
 
-For this software, cite [Proof Engine Research v1.1.0](https://github.com/crabsatellite/proof-engine-research/releases/tag/v1.1.0). The number 2.0 identifies this activity within Proof Engine. The tag identifies the source code.
+For this software, cite [Proof Engine Research v1.2.0](https://github.com/crabsatellite/proof-engine-research/releases/tag/v1.2.0). The number 2.0 identifies this activity within Proof Engine. The tag identifies the source code.

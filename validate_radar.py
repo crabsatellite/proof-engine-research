@@ -128,6 +128,78 @@ def _canonical_identity_id(value: object) -> bool:
     return isinstance(value, str) and bool(value) and value == value.strip()
 
 
+MANUSCRIPT_REVIEW = "manuscript-review-v1"
+
+
+def check_manuscript_review(report: object, subject_sha256: str) -> list[str]:
+    """Validate a declared review sequence. No identity or mathematical judgment."""
+    if not isinstance(report, dict) or report.get("protocol") != MANUSCRIPT_REVIEW:
+        return ["unsupported manuscript review protocol"]
+    if not isinstance(subject_sha256, str) or not re.fullmatch(r"[0-9a-f]{64}", subject_sha256):
+        return ["expected a lowercase SHA-256 for the reviewed manuscript"]
+    if report.get("subject_sha256") != subject_sha256:
+        return ["report is for a different manuscript"]
+    rows = report.get("rounds")
+    if not isinstance(rows, list) or not rows:
+        return ["review requires a nonempty sequence of rounds"]
+    seen = set()
+    ordinary = ["linear-reading", "evidence", "correctness", "exposition"]
+    critical = {"correctness", "editorial", "reader", "source", "counterexample"}
+    passed = []
+    for idx, row in enumerate(rows):
+        if not isinstance(row, dict):
+            return [f"round {idx+1} must be a mapping"]
+        if row.get("subject_sha256") != subject_sha256:
+            return [f"round {idx+1} is for a different manuscript"]
+        for key in ("id", "observation", "locator", "reviewer"):
+            val = row.get(key)
+            if not isinstance(val, str) or not val.strip() or val.strip() != val:
+                return [f"round {idx+1} needs a nonblank canonical {key}"]
+        if row["id"] in seen:
+            return ["duplicate round id"]
+        seen.add(row["id"])
+        if idx < len(ordinary):
+            if row.get("kind") != ordinary[idx] or row.get("verdict") != "pass":
+                return [f"round {idx+1} must pass {ordinary[idx]}"]
+            continue
+        stance = row.get("stance")
+        if row.get("kind") != "challenge" or not isinstance(stance, str) or stance not in critical:
+            return [f"round {idx+1} requires a recognized challenge perspective"]
+        count = row.get("new_material_findings")
+        if type(count) is not int or count != 0 or row.get("verdict") != "pass":
+            return ["open finding or failed challenge; repair and start a fresh review"]
+        passed.append(stance)
+    if len(set(passed[-2:])) != 2:
+        return ["the last two challenges must use distinct perspectives"]
+    return []
+
+
+def manuscript_evidence_errors(stage: dict, root: Path, key: str, required: bool) -> list[str]:
+    """Preserve unstructured references at their old scope; inspect claimed rounds."""
+    ref = stage.get("review_ledger")
+    if not isinstance(ref, dict) or not isinstance(ref.get("path"), str):
+        return ["missing review ledger"]
+    try:
+        data = _evidence_path(ref, root).read_bytes()
+    except (ValueError, OSError):
+        return ["cannot read review ledger"]
+    if hashlib.sha256(data).hexdigest() != str(ref.get("sha256", "")).lower():
+        return ["review ledger digest mismatch"]
+    try:
+        report = json.loads(data)
+    except (ValueError, RecursionError):
+        return ["invalid review JSON"] if required else []
+    if required or (isinstance(report, dict) and
+                    ("rounds" in report or report.get("protocol") == MANUSCRIPT_REVIEW)):
+        item = stage.get(key)
+        digest = item.get("sha256") if isinstance(item, dict) else None
+        return check_manuscript_review(report, digest)
+    return []
+
+
+
+
+
 def accepted_contract_payload(entry: dict) -> dict:
     preformal = contract_subject(entry.get("preformal_release"))
     if isinstance(preformal, dict):
@@ -401,6 +473,10 @@ def trust_summary(
         ),
         "planning_routes_open": len(planning),
         "accepted_conclusions": len(conclusions),
+        "manuscript_review_requirement": (
+            "ordered-rounds" if current and policy.get("manuscript_review_contract") == MANUSCRIPT_REVIEW
+            else "reference-only"
+        ),
         "review_assurance": review_assurance,
         "review_opt_out_reason": (
             selected_review.get("reason") if not selected_review["enabled"] else None
@@ -875,6 +951,11 @@ def validate(
     if selected_trust_contract not in {None, TRUST_CONTRACT}:
         errors.append("policy.trust_contract is not supported")
     current_trust_contract = selected_trust_contract == TRUST_CONTRACT
+    manuscript_contract = policy.get("manuscript_review_contract")
+    if manuscript_contract not in (None, MANUSCRIPT_REVIEW):
+        errors.append("unsupported manuscript_review_contract")
+    if manuscript_contract is not None and not current_trust_contract:
+        errors.append("manuscript review requires the current trust contract")
     first_stop_protocol = policy.get("first_stop_protocol")
     first_stop_known = (
         first_stop_protocol == "draft-mechanism-v1"
@@ -1095,6 +1176,9 @@ def validate(
                     errors.append(f"{cid}: route confidence alone cannot authorize a preformal V1")
                 for field in ("manuscript", "pdf", "metadata", "review_ledger", "comparison_audit", "mechanism_assessment"):
                     errors.extend(evidence_errors(preformal.get(field), root, f"{cid}.preformal.{field}"))
+                if current_trust_contract:
+                    errors.extend(f"{cid}.preformal.review_ledger: {error}" for error in
+                                  manuscript_evidence_errors(preformal, root, "pdf", manuscript_contract is not None))
                 if entry.get("status") == "preprint-unformalized":
                     published = preformal.get("publication")
                     if not isinstance(published, dict):
@@ -1219,6 +1303,9 @@ def validate(
                     errors.append(f"{cid}: closure requires {field}")
             for field in ("manuscript", "theorem_map", "kernel_receipt", "mathematical_saturation", "review_ledger"):
                 errors.extend(evidence_errors(closure.get(field), root, f"{cid}.{field}"))
+            if current_trust_contract:
+                errors.extend(f"{cid}.closure.review_ledger: {error}" for error in
+                              manuscript_evidence_errors(closure, root, "manuscript", manuscript_contract is not None))
             if current_trust_contract and closure.get("kernel_only") is True:
                 theorem_errors, _ = theorem_map_contract(
                     entry, root, f"{cid}.theorem_map"

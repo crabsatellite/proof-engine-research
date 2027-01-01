@@ -130,6 +130,8 @@ The reviewer must differ from every declared preparation actor. Changes to the
 source, admission, sketch, actor list, theorem nodes or paper packages make the
 programme review stale.
 
+For a manuscript, follow [From a result to a reviewed paper](references/manuscript-review.md). Use the ordered review contract for new ledgers. Keep historical references at their original scope.
+
 Write a complete, linearly readable paper at the result's actual scope: motivating
 problem, object construction, definitions, precise theorem, proof architecture,
 full argument, sources, contribution and remaining boundary. Preserve partial

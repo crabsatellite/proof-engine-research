@@ -1,0 +1,64 @@
+{
+  "protocol": "manuscript-review-v1",
+  "subject_sha256": "244ac826cf3c2218f9ddf0ed9216b3d87b530e1b4d3ea0cd21b9f544932c25d5",
+  "rounds": [
+    {
+      "id": "1",
+      "kind": "linear-reading",
+      "reviewer": "synthetic-example",
+      "locator": "claim.md, paragraph 1",
+      "observation": "The title asks what can be inferred, and the first sentence states the symmetry before making the estimate.",
+      "subject_sha256": "244ac826cf3c2218f9ddf0ed9216b3d87b530e1b4d3ea0cd21b9f544932c25d5",
+      "verdict": "pass"
+    },
+    {
+      "id": "2",
+      "kind": "evidence",
+      "reviewer": "synthetic-example",
+      "locator": "claim.md, paragraph 1",
+      "observation": "The cited article displays both quartics and states the information that separates them.",
+      "subject_sha256": "244ac826cf3c2218f9ddf0ed9216b3d87b530e1b4d3ea0cd21b9f544932c25d5",
+      "verdict": "pass"
+    },
+    {
+      "id": "3",
+      "kind": "correctness",
+      "reviewer": "synthetic-example",
+      "locator": "claim.md, paragraph 1",
+      "observation": "With e2 nonzero the product is e2 divided by its conjugate. The zero case permits ambiguity.",
+      "subject_sha256": "244ac826cf3c2218f9ddf0ed9216b3d87b530e1b4d3ea0cd21b9f544932c25d5",
+      "verdict": "pass"
+    },
+    {
+      "id": "4",
+      "kind": "exposition",
+      "reviewer": "synthetic-example",
+      "locator": "claim.md, paragraph 1",
+      "observation": "The two operations, bounding the radius and deciding equality to one, are distinct.",
+      "subject_sha256": "244ac826cf3c2218f9ddf0ed9216b3d87b530e1b4d3ea0cd21b9f544932c25d5",
+      "verdict": "pass"
+    },
+    {
+      "id": "5",
+      "kind": "challenge",
+      "reviewer": "synthetic-example",
+      "locator": "claim.md, paragraph 1",
+      "observation": "At the pair 3/2 and 9/4 the two products differ. Both lists satisfy the symmetry.",
+      "subject_sha256": "244ac826cf3c2218f9ddf0ed9216b3d87b530e1b4d3ea0cd21b9f544932c25d5",
+      "verdict": "pass",
+      "stance": "correctness",
+      "new_material_findings": 0
+    },
+    {
+      "id": "6",
+      "kind": "challenge",
+      "reviewer": "synthetic-example",
+      "locator": "claim.md, paragraph 1",
+      "observation": "The note leaves room for special pairs of sums that do determine the answer.",
+      "subject_sha256": "244ac826cf3c2218f9ddf0ed9216b3d87b530e1b4d3ea0cd21b9f544932c25d5",
+      "verdict": "pass",
+      "stance": "reader",
+      "new_material_findings": 0
+    }
+  ]
+}

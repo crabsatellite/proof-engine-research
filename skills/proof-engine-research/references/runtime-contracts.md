@@ -1,5 +1,9 @@
 # Research runtime and evidence contracts
 
+## Manuscript review
+
+[The review specification and example](manuscript-review.md) cover ordered checks for a preprint or completed manuscript. The independent review record and kernel receipts have their own checks below.
+
 ## Private configuration
 
 The optional PROOF_ENGINE_RESEARCH_CONFIG selects a JSON file. An empty value

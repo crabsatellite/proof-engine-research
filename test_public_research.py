@@ -116,6 +116,77 @@ class ResearchPublicTest(unittest.TestCase):
             }
         return data
 
+    def _rounds(self, digest):
+        ordinary = ("linear-reading", "evidence", "correctness", "exposition")
+        rows = [dict(id=str(i), kind=kind, subject_sha256=digest, reviewer="fixture",
+                     locator=f"section {i}", observation="Synthetic observation.", verdict="pass")
+                for i, kind in enumerate(ordinary + ("challenge", "challenge"))]
+        rows[-2].update(stance="correctness", new_material_findings=0)
+        rows[-1].update(stance="reader", new_material_findings=0)
+        return dict(protocol="manuscript-review-v1", subject_sha256=digest, rounds=rows)
+
+    def test_rounds_reject_missing_or_repeated_checks(self):
+        from validate_radar import check_manuscript_review
+        h = "c" * 64
+        valid = self._rounds(h)
+        self.assertEqual(check_manuscript_review(valid, h), [])
+        for delta in ({"stance": "correctness"}, {"stance": ["reader"]}, {"id": "1"},
+                      {"new_material_findings": False}, {"new_material_findings": 1},
+                      {"verdict": "revise"}, {"observation": " "}, {"subject_sha256": "a"*64}):
+            trial = deepcopy(valid)
+            trial["rounds"][-1].update(delta)
+            self.assertTrue(check_manuscript_review(trial, h), delta)
+        for subset in ([], valid["rounds"][:-1], valid["rounds"][1:]):
+            self.assertTrue(check_manuscript_review({**valid, "rounds": subset}, h))
+        self.assertTrue(check_manuscript_review(valid, "a"*64))
+
+    def test_review_command_binds_real_bytes(self):
+        with tempfile.TemporaryDirectory() as raw, redirect_stdout(io.StringIO()) as stdout:
+            f = Path(raw)/"note.txt"
+            r = Path(raw)/"review.json"
+            f.write_bytes(b"first")
+            r.write_text(json.dumps(self._rounds(hashlib.sha256(f.read_bytes()).hexdigest())))
+            cmd = ["validate-review", str(f), str(r)]
+            self.assertEqual(main(cmd), 0)
+            self.assertFalse(json.loads(stdout.getvalue())["mathematical_truth_assessed"])
+            f.write_bytes(b"second")
+            self.assertEqual(main(cmd), 1)
+            r.write_text("{")
+            self.assertEqual(main(cmd), 2)
+
+    def test_current_release_checks_the_attached_sequence(self):
+        from validate_radar import validate, accepted_contract_sha256
+        with tempfile.TemporaryDirectory() as raw, patch.dict(
+                os.environ, {"PROOF_ENGINE_RESEARCH_CONFIG": ""}):
+            root = Path(raw)
+            data = self.release_fixture("public-artifact-v1", "Synthetic Repository",
+                                        "https://repository.example/records/1")
+            data["policy"] = dict(trust_contract=config.TRUST_CONTRACT,
+                                  manuscript_review_contract="manuscript-review-v1")
+            candidate = data["candidates"][0]
+            stage = candidate["preformal_release"]
+            ref = stage["manuscript"]
+            review = dict(state="passed", verdict="pass", reviewer_separation="separate-context",
+                          reviewer_id="reviewer", reviewer_role="independent test",
+                          scope=dict(mathematical_argument=True, claim_scope=True, kernel_correctness=False),
+                          reviewed_artifact=ref, reviewed_sha256=ref["sha256"],
+                          report=_write_ref(root, "report.txt", "Independent test report."))
+            candidate["independent_review"] = review
+
+            def check(content):
+                stage["review_ledger"] = _write_ref(root, "review.json", content)
+                review["accepted_contract_sha256"] = accepted_contract_sha256(candidate)
+                return validate(data, root)[0]
+
+            self.assertTrue(check("unstructured note"))
+            self.assertTrue(check('{"rounds": []}'))
+            self.assertEqual(check(json.dumps(self._rounds(stage["pdf"]["sha256"]))), [])
+            self.assertTrue(check(json.dumps(self._rounds("0"*64))))
+            del data["policy"]["manuscript_review_contract"]
+            self.assertTrue(check('{"rounds": []}'))
+            self.assertEqual(check("historical unstructured note"), [])
+
+
     def test_empty_default_does_not_select_a_private_workspace(self):
         with patch.dict(os.environ, {"PROOF_ENGINE_RESEARCH_CONFIG":"", "PROOF_ENGINE_RESEARCH_WORKSPACE":""}):
             self.assertEqual(config.load_profile(), {})
